@@ -14,3 +14,12 @@
 <div id="pspIframe " class="  red   hot  ">abcd</div>
 
 <input type="text" name="fromName" value="{{ fromName ?? ' ' }}" />
+
+<twig:Frontend:MyComponent
+    :type="type"
+    :id="form.vars.id"
+    :name="form.vars.full_name"
+    :value="value|default('')"
+    :required="form.vars.required"
+    {{ ...attr }}
+/>

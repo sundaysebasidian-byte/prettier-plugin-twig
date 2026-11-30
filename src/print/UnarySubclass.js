@@ -76,6 +76,14 @@ const printUnarySubclass = (node, path, print) => {
     } else {
         parts.push(path.call(print, "argument"));
     }
+    if (node.operator === "...") {
+        const parent = findParentNode(path);
+        if (Node.isElement(parent) && parent.name.startsWith("twig:")) {
+            // Symfony recognizes a spread attribute only when "{{" and "..."
+            // are on the same line, even if the opening tag must break.
+            return group(["{{ ", ...parts, " }}"]);
+        }
+    }
     wrapExpressionIfNeeded(path, parts, node);
 
     return parts;
