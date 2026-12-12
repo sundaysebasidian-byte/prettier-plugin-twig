@@ -257,11 +257,16 @@ const wrapExpressionIfNeeded = (path, fragments, node = {}) => {
  * @param {array} parts The finished, printed element,
  *                  except for concatenation and grouping
  */
-const wrapInEnvironment = (parts, trimLeft = false, trimRight = false) => {
+const wrapInEnvironment = (
+    parts,
+    trimLeft = false,
+    trimRight = false,
+    separator = line
+) => {
     const leftBraces = trimLeft ? "{{-" : "{{";
     const rightBraces = trimRight ? "-}}" : "}}";
-    parts.unshift(leftBraces, line);
-    parts.push(line, rightBraces);
+    parts.unshift(leftBraces, separator);
+    parts.push(separator, rightBraces);
 };
 
 /**

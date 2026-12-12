@@ -7,6 +7,7 @@ import {
     IS_ROOT_LOGICAL_EXPRESSION,
     GROUP_TOP_LEVEL_LOGICAL,
     wrapExpressionIfNeeded,
+    wrapInEnvironment,
     EXPRESSION_NEEDED
 } from "../util/index.js";
 
@@ -76,7 +77,17 @@ const printUnarySubclass = (node, path, print) => {
     } else {
         parts.push(path.call(print, "argument"));
     }
-    wrapExpressionIfNeeded(path, parts, node);
+    const parent = findParentNode(path);
+    if (
+        node.operator === "..." &&
+        Node.isElement(parent) &&
+        parent.name.startsWith("twig:")
+    ) {
+        // Symfony recognizes a spread attribute by the literal prefix "{{ ...".
+        wrapInEnvironment(parts, node.trimLeft, node.trimRight, " ");
+    } else {
+        wrapExpressionIfNeeded(path, parts, node);
+    }
 
     return parts;
 };
